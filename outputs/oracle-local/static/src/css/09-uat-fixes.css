@@ -1,0 +1,337 @@
+/* ==========================================================================
+   Round 3 — UAT fixes
+   ========================================================================== */
+/* Contrast: every text token now meets WCAG AA (≥4.5:1) on the page background. */
+:root {
+  --text-3: #8e9b95;
+  --text-4: #76827c;
+  --deco: #4a5550;
+}
+.ticker span {
+  color: var(--deco);
+}
+.footer-mark {
+  -webkit-text-stroke-color: var(--line-2);
+}
+/* Report shortcuts. */
+.jump-report {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 10px 14px 10px 16px;
+  max-width: 100%;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: rgba(13, 17, 16, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-decoration: none;
+  font-size: 13px;
+  color: var(--text);
+  transition:
+    border-color 0.3s,
+    background 0.3s,
+    transform 0.45s var(--ease-out);
+  animation: rise 0.9s var(--ease-out) 0.8s both;
+}
+.jump-report small {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.jump-report span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jump-report b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 400;
+  flex-shrink: 0;
+  transition: transform 0.45s var(--ease-out);
+}
+.jump-report:hover {
+  border-color: var(--accent-line);
+  background: var(--accent-dim);
+}
+.jump-report:hover b {
+  transform: translateY(3px);
+}
+#report-title:focus {
+  outline: none;
+}
+#report-title:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+/* Resume notice. */
+.resume-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 16px 0 0;
+  padding: 16px 18px 16px 20px;
+  border: 1px solid rgba(233, 194, 127, 0.28);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--r);
+  background: var(--warn-dim);
+}
+.resume-card:has(#resume[hidden]) {
+  display: none;
+}
+.resume-card strong {
+  display: block;
+  font-size: 14px;
+  color: #f0d6ab;
+  margin-bottom: 2px;
+}
+.resume-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+#resume-question {
+  color: var(--text);
+}
+.resume-card #resume {
+  margin: 0;
+  flex-shrink: 0;
+  border-color: rgba(233, 194, 127, 0.4);
+  color: #f0d6ab;
+}
+.resume-card #resume:hover:not(:disabled) {
+  background: rgba(233, 194, 127, 0.14);
+  border-color: var(--warn);
+  color: #fff3dc;
+}
+/* Validation. */
+#question[aria-invalid="true"]::placeholder {
+  color: rgba(229, 154, 140, 0.6);
+}
+#ask:has(#question[aria-invalid="true"]) {
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(140deg, rgba(229, 154, 140, 0.7), rgba(229, 154, 140, 0.2)) border-box;
+}
+#ask.shake {
+  animation: shake 0.45s var(--ease);
+}
+@keyframes shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+.error {
+  scroll-margin: 100px;
+}
+/* Timeline aligned with the report column; reused steps are explicit. */
+:root {
+  --outline-w: 200px;
+  --layout-gap: clamp(32px, 4vw, 72px);
+}
+@media (min-width: 1024px) {
+  .timeline {
+    max-width: 980px;
+    margin: 72px 0 40px calc(var(--outline-w) + var(--layout-gap));
+  }
+}
+@media screen and (max-width: 1180px) and (min-width: 1024px) {
+  .timeline {
+    margin-left: calc(170px + 36px);
+  }
+}
+.timeline li[data-state="reused"] {
+  display: grid;
+  opacity: 0.62;
+}
+.timeline li[data-state="reused"] .timeline-node {
+  color: var(--text-3);
+  border-style: dashed;
+}
+.timeline li[data-state="reused"]:before {
+  transform: scaleY(1);
+}
+/* Empty cells. */
+td.empty-cell {
+  color: var(--text-4) !important;
+}
+/* Data bars and range bar animate only once seen. */
+.js-motion td.has-bar {
+  animation: none;
+}
+.js-motion table.bars-armed:not(.bars-in) td.has-bar {
+  background-size: 0 3px;
+}
+.js-motion table.bars-in td.has-bar {
+  animation: barIn 1.1s var(--ease-out) both;
+}
+.js-motion .range-bar .band,
+.js-motion .range-bar .mark {
+  animation: none;
+}
+.js-motion .range-bar:not(.in) .band {
+  transform: scaleX(0);
+  opacity: 0;
+}
+.js-motion .range-bar:not(.in) .mark {
+  opacity: 0;
+}
+.js-motion .range-bar.in .band {
+  animation: band 1.2s var(--ease-out) 0.1s both;
+}
+.js-motion .range-bar.in .mark {
+  animation: mark 1s var(--ease-out) 0.6s both;
+}
+/* Touch targets ≥44px on touch screens and small viewports. */
+@media screen and (pointer: coarse), screen and (max-width: 720px) {
+  .header-nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .question-details > summary,
+  .timeline > summary,
+  .timeline li details > summary,
+  .setup > summary,
+  .revision-history details > summary,
+  #plan details > summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .timeline li details > summary {
+    display: block;
+    padding-top: 6px;
+  }
+  .quiet {
+    min-height: 44px;
+  }
+  #report-outline a {
+    padding: 12px 0;
+  }
+}
+@media screen and (max-width: 720px) {
+  .resume-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .resume-card #resume {
+    justify-content: center;
+  }
+  .jump-report {
+    margin-top: 22px;
+  }
+  .header-nav a {
+    padding: 6px 8px;
+  }
+}
+@media print {
+  .jump-report,
+  .resume-card {
+    display: none !important;
+  }
+}
+/* A textual verdict (e.g. 未選定中心 / 是 / 否) is a statement, not a number. */
+.summary-number.is-text {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(34px, 4.4vw, 60px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-shadow: none;
+}
+.probability-value.is-long {
+  font-family: var(--sans);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+.summary-number.is-long {
+  font-size: clamp(22px, 2.4vw, 32px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  max-width: 34em;
+}
+/* Topic filters for the example questions. */
+.topic-filters {
+  display: flex;
+  gap: 4px;
+  margin: 26px 0 0;
+  padding: 4px;
+  width: max-content;
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.015);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topic-filters::-webkit-scrollbar {
+  display: none;
+}
+.topic-filters button {
+  flex-shrink: 0;
+  border: 0;
+  background: none;
+  color: var(--text-3);
+  font-size: 12.5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  min-height: 34px;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.topic-filters button small {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-4);
+  margin-left: 2px;
+}
+.topic-filters button:hover {
+  color: var(--text);
+}
+.topic-filters button[aria-pressed="true"] {
+  background: var(--accent-dim);
+  color: var(--accent-2);
+}
+.suggestions {
+  margin-top: 14px;
+}
+.suggestions button[hidden] {
+  display: none !important;
+}
+.suggestions button.enter {
+  animation: rise 0.45s var(--ease-out) both;
+}
+@media screen and (max-width: 720px) {
+  .topic-filters {
+    width: auto;
+    margin-left: 0;
+  }
+  .topic-filters button {
+    min-height: 40px;
+  }
+}

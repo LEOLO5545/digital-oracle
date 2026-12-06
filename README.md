@@ -40,7 +40,7 @@ cd outputs/oracle-local
 ../../work/oracle-venv/bin/python server.py
 ```
 
-Open **http://127.0.0.1:8765**. Start only one server on that port. The preserved directory layout is intentional: the application imports the locally adapted provider library in `work/digital-oracle`.
+Open **http://127.0.0.1:18765**. Start only one server on that port. The preserved directory layout is intentional: the application imports the locally adapted provider library in `work/digital-oracle`.
 
 The server listens only on loopback. Publishing this repository does **not** deploy a hosted website. Do not expose the local server through a public tunnel or treat its page token as owner authentication. An internet deployment needs separate authentication, authorization, protected credentials, and a durable analysis backend.
 

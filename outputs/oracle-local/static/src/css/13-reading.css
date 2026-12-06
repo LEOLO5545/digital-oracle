@@ -1,0 +1,356 @@
+/* The answer as a short research reading on a light sheet; the full study folds below it. */
+.quick-summary.has-reading {
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.quick-summary.has-reading::after {
+  display: none;
+}
+
+.reading {
+  /* Same visual language as the rest of the site: dark surface, mint accent, one sans family. */
+  --ink: var(--text);
+  --ink-2: var(--text-2);
+  --jade: var(--accent);
+  --amber: var(--warn);
+  --rule: var(--line-2);
+  padding: clamp(24px, 3.2vw, 44px);
+  background: linear-gradient(160deg, #101a16, #0b100e 60%);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-lg);
+  color: var(--ink);
+  text-align: left;
+}
+.reading h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.reading a.citation {
+  color: var(--accent);
+}
+
+.reading-question {
+  margin: 0 0 26px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.reading-alert {
+  margin: 18px 0 0;
+  border-left: 3px solid var(--amber);
+  background: var(--warn-dim);
+}
+.reading-alert > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  list-style: none;
+}
+.reading-alert > summary::-webkit-details-marker {
+  display: none;
+}
+.reading-alert > summary::after {
+  content: "展開";
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reading-alert[open] > summary::after {
+  content: "收起";
+}
+.reading-alert strong {
+  color: var(--amber);
+  font-size: 14px;
+}
+.reading-alert summary span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.reading-alert p {
+  margin: 0;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.reading-alert button {
+  margin: 8px 14px 14px;
+}
+.reading-draft {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--amber);
+}
+
+.reading-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.reading-number {
+  font-family: var(--mono);
+  font-size: clamp(52px, 7vw, 88px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--accent-2);
+  text-shadow: 0 0 50px rgba(143, 230, 193, 0.3);
+  font-variant-numeric: tabular-nums;
+}
+.reading-status {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.reading-answer {
+  max-width: 44em;
+  margin: 20px 0 0;
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.65;
+  font-weight: 500;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.reading-bench {
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.reading-why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+.reading-points ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reading-points li {
+  position: relative;
+  margin: 0 0 14px;
+  padding-left: 16px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.reading-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jade);
+}
+.reading-points.against li::before {
+  background: transparent;
+  border: 1.5px solid var(--amber);
+}
+.reading-points.against h3 {
+  color: var(--amber);
+}
+
+.reading-ladder,
+.reading-watch {
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+.reading-note {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.ladder-rows {
+  display: grid;
+  gap: 8px;
+}
+.ladder-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 88px;
+  align-items: center;
+  gap: 14px;
+}
+.ladder-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.ladder-label strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+.ladder-label span {
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.ladder-bars {
+  position: relative;
+  height: 18px;
+  border-radius: 9px;
+  background: rgba(226, 240, 233, 0.06);
+  overflow: hidden;
+}
+.ladder-bars .bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w);
+  border-radius: 9px;
+}
+.ladder-row.up .bar.touch {
+  background: rgba(143, 230, 193, 0.22);
+}
+.ladder-row.up .bar.finish {
+  background: var(--jade);
+}
+.ladder-row.down .bar.touch {
+  background: rgba(233, 194, 127, 0.22);
+}
+.ladder-row.down .bar.finish {
+  background: var(--amber);
+}
+.ladder-nums {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.ladder-nums .n-finish {
+  color: var(--ink);
+  font-weight: 650;
+}
+.ladder-key {
+  display: flex;
+  gap: 18px;
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.ladder-key span::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+  background: rgba(143, 230, 193, 0.22);
+}
+.ladder-key .k-finish::before {
+  background: var(--accent);
+}
+
+.reading-watch dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(120px, 200px) 1fr;
+  gap: 12px 20px;
+}
+.reading-watch dt {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+.reading-watch dd {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+/* The full study: one quiet fold under the reading. */
+.deep-dive {
+  margin: 18px 0 0;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.deep-dive > summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.deep-dive > summary::-webkit-details-marker {
+  display: none;
+}
+.deep-dive > summary strong {
+  font-size: 16px;
+  color: var(--text);
+}
+.deep-dive > summary span {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.deep-dive > summary:focus-visible {
+  outline: 2px solid var(--accent, #8fe6c1);
+  outline-offset: 2px;
+}
+.deep-dive[open] > summary {
+  border-bottom: 1px solid var(--line);
+}
+.deep-dive > :not(summary) {
+  padding: 0 22px;
+}
+.deep-dive #answer {
+  padding-bottom: 22px;
+}
+
+/* With the reading in place, the long section index and metric tiles are noise. */
+.analysis-layout:has(.has-reading) .outline-menu {
+  display: none;
+}
+.result-head h2 {
+  font-size: clamp(18px, 2vw, 22px);
+}
+#result:has(.has-reading) .result-head .eyebrow,
+#result:has(.has-reading) .result-head .question-details {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .reading-why {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .ladder-row {
+    grid-template-columns: 74px 1fr 76px;
+    gap: 10px;
+  }
+  .reading-watch dl {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .reading-watch dd {
+    margin-bottom: 10px;
+  }
+}
+@media print {
+  .reading {
+    background: none;
+  }
+}
