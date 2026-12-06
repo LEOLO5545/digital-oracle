@@ -38,7 +38,7 @@ const {chromium}=require(process.env.ORACLE_PLAYWRIGHT_MODULE);
     const urls=[s.url,s.data?.url,...(Array.isArray(s.data)?s.data.map(x=>x?.url):[])].filter(u=>typeof u==='string'&&u.startsWith('https://'));
     for(const url of [...new Set(urls)]){const line=document.createElement('p'),a=document.createElement('a');a.href=url;a.textContent=url;line.append(a);section.append(line)}append.append(section);
    }
-   const auditTitle=document.createElement('h2');auditTitle.textContent='核對狀態';append.append(auditTitle);const auditNote=document.createElement('p');auditNote.textContent=job.preview?'待核對草稿，結論仍可能更新。':job.quality_audit?.passed?'內容核對已完成。'+(job.revisions?.length?'報告已按核對意見修訂，本文呈示修訂後內容。':''):'內容核對尚未通過，請留意正文中的核對意見。';append.append(auditNote);
+   const auditTitle=document.createElement('h2');auditTitle.textContent='核對狀態';append.append(auditTitle);const auditNote=document.createElement('p');auditNote.textContent=job.preview?'待核對草稿，結論仍可能更新。':job.quality_audit?.passed?'內容核對已完成。'+(job.revisions?.length?'報告已按核對意見修訂，本文呈示修訂後內容。':''):'內容核對尚未通過，請留意正文中的核對意見。';append.append(auditNote);if(!job.preview&&job.quality_audit?.passed===false){const list=document.createElement('ul');for(const f of job.quality_audit?.qualitative_audit?.findings||[]){const li=document.createElement('li');li.textContent=(f.location?f.location+'：':'')+f.problem;list.append(li)}append.append(list)}
    const note=document.createElement('p');note.textContent='本報告記錄分析時點的資料與研究判斷，不代表即時行情或保證的未來結果。';append.append(note);
    document.body.replaceChildren(report,append);document.body.className='pdf-report';
    document.title=job.report.title;

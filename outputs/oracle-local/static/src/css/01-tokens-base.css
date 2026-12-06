@@ -1,0 +1,169 @@
+/* ==========================================================================
+   數字先知 · Digital Oracle — "Observatory" design system (2026-09-30)
+   Minimal, editorial, dark. System fonts only (CSP: self). Motion is opt-in
+   via (set by app.js when reduced motion is not requested).
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+  --bg: #060807;
+  --bg-2: #0a0d0c;
+  --surface: #0d1110;
+  --surface-2: #121816;
+  --surface-3: #18201d;
+  --line: rgba(226, 240, 233, 0.08);
+  --line-2: rgba(226, 240, 233, 0.14);
+  --line-3: rgba(226, 240, 233, 0.24);
+  --text: #edf3f0;
+  --text-2: #b1bdb7;
+  --text-3: #7d8a84;
+  --text-4: #56625d;
+  --accent: #8fe6c1;
+  --accent-2: #c8f5e1;
+  --accent-dim: rgba(143, 230, 193, 0.12);
+  --accent-line: rgba(143, 230, 193, 0.34);
+  --warn: #e9c27f;
+  --warn-dim: rgba(233, 194, 127, 0.1);
+  --danger: #e59a8c;
+  --sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang HK", "PingFang TC", "Hiragino Sans CNS",
+    "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+  --mono: ui-monospace, "SF Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --r-sm: 8px;
+  --r: 14px;
+  --r-lg: 22px;
+  --gutter: clamp(20px, 4.4vw, 72px);
+  --maxw: 1360px;
+  --readw: 760px;
+  /* legacy aliases still referenced by app output / pdf.css */
+  --paper: var(--bg);
+  --ink: var(--text);
+  --muted: var(--text-3);
+  --green: var(--accent);
+  --panel: var(--surface);
+  --raised: var(--surface-2);
+  --soft: var(--accent-dim);
+  --rule: var(--line);
+  --secondary: var(--text-2);
+  --quiet: var(--text-3);
+}
+
+/* ---------- Base ---------- */
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 700px at 78% -10%, rgba(143, 230, 193, 0.075), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(120, 160, 255, 0.035), transparent 60%);
+}
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+::selection {
+  background: rgba(143, 230, 193, 0.28);
+  color: #fff;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+summary {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+summary {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+textarea:focus-visible {
+  outline: none;
+}
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  transform: translateY(-200%);
+  z-index: 200;
+  background: var(--accent);
+  color: #06140e;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  transform: none;
+}
+.muted {
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 18px;
+}

@@ -1,0 +1,227 @@
+/* Waiting notice and automatic retry */
+.live-alert {
+  margin: 18px 0 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(233, 194, 127, 0.35);
+  border-left: 3px solid var(--warn);
+  border-radius: 12px;
+  background: var(--warn-dim);
+  animation: rise 0.4s var(--ease-out) both;
+}
+.live-alert strong {
+  display: block;
+  font-size: 14px;
+  color: #f0d6ab;
+  margin-bottom: 4px;
+}
+.live-alert .alert-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+.alert-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.alert-actions button {
+  min-height: 38px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-2);
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    color 0.25s;
+}
+.alert-actions .alert-wait:hover {
+  border-color: var(--accent-line);
+  color: var(--accent-2);
+}
+.alert-actions .alert-stop {
+  border-color: rgba(229, 154, 140, 0.45);
+  color: #f2b8ad;
+}
+.alert-actions .alert-stop:hover,
+.alert-actions .alert-stop.armed {
+  background: rgba(229, 154, 140, 0.16);
+  border-color: #e59a8c;
+  color: #ffd9d2;
+}
+.alert-actions button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.live-retry {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--accent-2);
+}
+.live-retry:before {
+  content: "↻ ";
+  color: var(--accent);
+}
+.stop-note {
+  max-width: 260px;
+  margin: 10px 0 0 auto;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #f2b8ad;
+  text-align: right;
+}
+
+.review-warning {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(240, 190, 110, 0.45);
+  background: rgba(240, 190, 110, 0.08);
+  color: var(--text);
+}
+.review-warning strong {
+  display: block;
+  color: #f0be6e;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.review-warning p {
+  margin: 4px 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted, #b9c2bd);
+}
+.resume-card {
+  padding: 10px 14px 10px 16px;
+  gap: 14px;
+}
+.resume-card strong {
+  display: inline;
+  font-size: 13px;
+  margin: 0 6px 0 0;
+}
+.resume-card p {
+  display: inline;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.resume-card > div {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.resume-card #resume {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+@media (max-width: 640px) {
+  .resume-card > div {
+    white-space: normal;
+  }
+}
+.data-warning {
+  border-color: rgba(240, 120, 110, 0.5);
+  background: rgba(240, 120, 110, 0.08);
+}
+.data-warning strong {
+  color: #f29a90;
+}
+.data-warning button {
+  margin-top: 10px;
+}
+.signal-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.signal-list li {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) 1fr;
+  gap: 4px 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.signal-observation {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .signal-list li {
+    grid-template-columns: 1fr;
+  }
+}
+.benchmark {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 14px;
+  line-height: 1.6;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--text-2);
+}
+.benchmark .benchmark-diff {
+  color: var(--text);
+  font-weight: 600;
+}
+.benchmark p {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+.outlook {
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.outlook h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+.outlook-lead {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+.question-hint {
+  width: min(760px, 100%);
+  margin: 10px auto 0;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--accent-line);
+  background: rgba(143, 230, 193, 0.05);
+  text-align: left;
+}
+.question-hint p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.question-hint button {
+  flex-shrink: 0;
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .question-hint {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
